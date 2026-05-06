@@ -1,0 +1,109 @@
+.app-container {
+  @apply mx-auto max-w-lg p-4;
+}
+
+.app-title {
+  @apply mb-4 text-2xl font-bold text-black;
+}
+
+.add-task-form {
+  @apply mb-4 flex gap-3;
+}
+
+.add-task-form input[type="text"] {
+  @apply flex-1 rounded-lg border-2 border-gray-300 px-3 py-2 text-gray-600 placeholder-gray-400 focus:border-blue-500 focus:outline-none;
+}
+
+.priority-select {
+  @apply min-w-[100px] rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-gray-600 focus:border-blue-500 focus:outline-none;
+}
+
+.add-task-form button {
+  @apply rounded-lg bg-blue-500 px-4 py-2 font-medium text-white hover:bg-blue-600 focus:outline-none;
+}
+
+.search-filter-container {
+  @apply mb-4 space-y-3;
+}
+
+.search-input {
+  @apply w-full rounded-lg border-2 border-gray-300 px-3 py-2 text-gray-600 placeholder-gray-400 focus:border-blue-500 focus:outline-none;
+}
+
+.filter-buttons {
+  @apply flex gap-2;
+}
+
+.filter-btn {
+  @apply rounded-lg border-2 border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-600 hover:bg-gray-50 focus:outline-none;
+}
+
+.filter-btn.active {
+  @apply border-blue-500 bg-blue-500 text-white hover:bg-blue-600;
+}
+
+.task-list {
+  @apply mb-4 space-y-2;
+}
+
+.task-item {
+  @apply flex items-center gap-3 py-1;
+}
+
+.task-item input[type="checkbox"] {
+  @apply h-4 w-4 rounded border-2 border-gray-400 text-blue-500 focus:ring-0 focus:ring-offset-0;
+}
+
+.task-content {
+  @apply flex flex-1 items-center gap-2;
+}
+
+.task-title {
+  @apply text-base text-gray-700;
+}
+
+.task-title-completed {
+  @apply text-gray-400 line-through;
+}
+
+.task-priority {
+  @apply rounded px-1 py-0.5 text-xs font-medium;
+}
+
+.priority-high {
+  @apply bg-red-100 text-red-700;
+}
+
+.priority-medium {
+  @apply bg-yellow-100 text-yellow-700;
+}
+
+.priority-low {
+  @apply bg-green-100 text-green-700;
+}
+
+.task-delete {
+  @apply rounded-lg bg-red-500 px-3 py-1 text-sm font-medium text-white hover:bg-red-600 focus:outline-none;
+}
+
+.app-divider {
+  @apply my-4 border-t-2 border-gray-300;
+}
+
+.task-status {
+  @apply text-center text-lg font-bold text-black;
+}
+
+@media (max-width: 640px) {
+  .add-task-form {
+    @apply flex-col gap-3;
+  }
+
+  .filter-buttons {
+    @apply grid grid-cols-2 gap-2;
+  }
+
+  .task-item {
+    @apply flex-col items-start gap-2;
+  }
+}

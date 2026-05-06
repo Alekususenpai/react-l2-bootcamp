@@ -1,0 +1,457 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./challenges/day-3/challenge-1-feature.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #3b9cb8;
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-200;
+  }
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #55b6cf;
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #55b6cf;
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+.dim {
+  --background: oklch(0.238 0.009 264);
+  --foreground: oklch(0.925 0.006 264);
+  --card: oklch(0.282 0.01 264);
+  --card-foreground: oklch(0.925 0.006 264);
+  --popover: oklch(0.282 0.01 264);
+  --popover-foreground: oklch(0.925 0.006 264);
+  --primary: #63c3d8;
+  --primary-foreground: oklch(0.195 0.01 264);
+  --secondary: oklch(0.325 0.012 264);
+  --secondary-foreground: oklch(0.925 0.006 264);
+  --muted: oklch(0.325 0.012 264);
+  --muted-foreground: oklch(0.72 0.012 264);
+  --accent: oklch(0.36 0.013 264);
+  --accent-foreground: oklch(0.945 0.006 264);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.65 0.012 264);
+  --sidebar: oklch(0.21 0.01 264);
+  --sidebar-foreground: oklch(0.91 0.006 264);
+  --sidebar-primary: #63c3d8;
+  --sidebar-primary-foreground: oklch(0.195 0.01 264);
+  --sidebar-accent: oklch(0.31 0.012 264);
+  --sidebar-accent-foreground: oklch(0.94 0.006 264);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.65 0.012 264);
+}
+
+@layer utilities {
+  .challenge-content {
+    color: var(--foreground);
+  }
+
+  .dark .challenge-content :is(.app-title, .task-title, .task-status) {
+    color: var(--foreground);
+  }
+
+  .dark .challenge-content .task-title-completed {
+    color: var(--muted-foreground);
+  }
+
+  .dark
+    .challenge-content
+    :is(.add-task-form input[type="text"], .search-input) {
+    color: var(--foreground);
+  }
+
+  .dark .challenge-content :is(.priority-select, .filter-btn) {
+    color: #374151;
+  }
+
+  .dark .challenge-content .filter-btn.active {
+    color: #ffffff;
+  }
+
+  .dark
+    .challenge-content
+    :is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ) {
+    color: var(--foreground);
+  }
+
+  .dark .challenge-content :is(.text-gray-400, .text-gray-300) {
+    color: var(--muted-foreground);
+  }
+
+  .dark
+    .challenge-content
+    :is(.placeholder-gray-400, .placeholder-gray-500)::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .dark
+    .challenge-content
+    :is(
+      .bg-white,
+      .bg-gray-50,
+      .bg-gray-100,
+      .bg-gray-200,
+      .bg-gray-300,
+      .bg-slate-50,
+      .bg-slate-100,
+      .bg-zinc-50,
+      .bg-zinc-100,
+      .bg-neutral-50,
+      .bg-neutral-100,
+      .bg-stone-50,
+      .bg-stone-100,
+      .bg-blue-50,
+      .bg-blue-100,
+      .bg-green-50,
+      .bg-green-100,
+      .bg-yellow-50,
+      .bg-yellow-100,
+      .bg-red-50,
+      .bg-red-100,
+      .bg-orange-50,
+      .bg-orange-100,
+      .bg-purple-50,
+      .bg-purple-100,
+      .bg-rose-50,
+      .bg-rose-100,
+      .bg-cyan-50,
+      .bg-cyan-100
+    ) {
+    color: #111827;
+  }
+
+  .dark .challenge-content [style*="background-color: rgb(209, 250, 229)"],
+  .dark .challenge-content [style*="background-color:#d1fae5"],
+  .dark .challenge-content [style*="background-color: #d1fae5"] {
+    color: #065f46;
+  }
+
+  .dark
+    .challenge-content
+    :is(.from-blue-50.to-indigo-50, .from-blue-50.to-indigo-100) {
+    color: #111827;
+  }
+
+  .dark
+    .challenge-content
+    :is(.from-blue-50.to-indigo-50, .from-blue-50.to-indigo-100)
+    :is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ),
+  .dark
+    .challenge-content
+    :is(.from-blue-50.to-indigo-50, .from-blue-50.to-indigo-100):is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ) {
+    color: #374151;
+  }
+
+  .dark
+    .challenge-content
+    :is(
+      .bg-white,
+      .bg-gray-50,
+      .bg-gray-100,
+      .bg-gray-200,
+      .bg-gray-300,
+      .bg-slate-50,
+      .bg-slate-100,
+      .bg-zinc-50,
+      .bg-zinc-100,
+      .bg-neutral-50,
+      .bg-neutral-100,
+      .bg-stone-50,
+      .bg-stone-100,
+      .bg-blue-50,
+      .bg-blue-100,
+      .bg-green-50,
+      .bg-green-100,
+      .bg-yellow-50,
+      .bg-yellow-100,
+      .bg-red-50,
+      .bg-red-100,
+      .bg-orange-50,
+      .bg-orange-100,
+      .bg-purple-50,
+      .bg-purple-100,
+      .bg-rose-50,
+      .bg-rose-100,
+      .bg-cyan-50,
+      .bg-cyan-100
+    )
+    :is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ),
+  .dark
+    .challenge-content
+    :is(
+      .bg-white,
+      .bg-gray-50,
+      .bg-gray-100,
+      .bg-gray-200,
+      .bg-gray-300,
+      .bg-slate-50,
+      .bg-slate-100,
+      .bg-zinc-50,
+      .bg-zinc-100,
+      .bg-neutral-50,
+      .bg-neutral-100,
+      .bg-stone-50,
+      .bg-stone-100,
+      .bg-blue-50,
+      .bg-blue-100,
+      .bg-green-50,
+      .bg-green-100,
+      .bg-yellow-50,
+      .bg-yellow-100,
+      .bg-red-50,
+      .bg-red-100,
+      .bg-orange-50,
+      .bg-orange-100,
+      .bg-purple-50,
+      .bg-purple-100,
+      .bg-rose-50,
+      .bg-rose-100,
+      .bg-cyan-50,
+      .bg-cyan-100
+    ):is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ) {
+    color: #374151;
+  }
+
+  .dark .challenge-content :is(.bg-blue-50, .bg-blue-100):is(.text-blue-700),
+  .dark .challenge-content :is(.bg-blue-50, .bg-blue-100) :is(.text-blue-700) {
+    color: #1d4ed8;
+  }
+
+  .dark .challenge-content :is(.bg-green-50, .bg-green-100):is(.text-green-700),
+  .dark
+    .challenge-content
+    :is(.bg-green-50, .bg-green-100)
+    :is(.text-green-700) {
+    color: #15803d;
+  }
+
+  .dark
+    .challenge-content
+    :is(.bg-yellow-50, .bg-yellow-100):is(.text-yellow-700),
+  .dark
+    .challenge-content
+    :is(.bg-yellow-50, .bg-yellow-100)
+    :is(.text-yellow-700) {
+    color: #a16207;
+  }
+
+  .dark .challenge-content :is(.bg-red-50, .bg-red-100):is(.text-red-700),
+  .dark .challenge-content :is(.bg-red-50, .bg-red-100) :is(.text-red-700) {
+    color: #b91c1c;
+  }
+
+  .dark
+    .challenge-content
+    :is(
+      .bg-black,
+      .bg-gray-800,
+      .bg-gray-900,
+      .bg-slate-800,
+      .bg-slate-900,
+      .bg-zinc-800,
+      .bg-zinc-900,
+      .bg-neutral-800,
+      .bg-neutral-900,
+      .bg-stone-800,
+      .bg-stone-900
+    ) {
+    color: #f9fafb;
+  }
+
+  .dark
+    .challenge-content
+    :is(
+      .bg-black,
+      .bg-gray-800,
+      .bg-gray-900,
+      .bg-slate-800,
+      .bg-slate-900,
+      .bg-zinc-800,
+      .bg-zinc-900,
+      .bg-neutral-800,
+      .bg-neutral-900,
+      .bg-stone-800,
+      .bg-stone-900
+    )
+    :is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ),
+  .dark
+    .challenge-content
+    :is(
+      .bg-black,
+      .bg-gray-800,
+      .bg-gray-900,
+      .bg-slate-800,
+      .bg-slate-900,
+      .bg-zinc-800,
+      .bg-zinc-900,
+      .bg-neutral-800,
+      .bg-neutral-900,
+      .bg-stone-800,
+      .bg-stone-900
+    ):is(
+      .text-black,
+      .text-gray-900,
+      .text-gray-800,
+      .text-gray-700,
+      .text-gray-600,
+      .text-gray-500
+    ) {
+    color: #f9fafb;
+  }
+}
+
+.dark .challenge-content :is(.app-title, .task-title, .task-status) {
+  color: var(--foreground);
+}
+
+.dark .challenge-content .task-title-completed {
+  color: var(--muted-foreground);
+}
+
+.dark .challenge-content :is(.add-task-form input[type="text"], .search-input) {
+  color: var(--foreground);
+}
+
+.dark .challenge-content :is(.priority-select, .filter-btn) {
+  color: #374151;
+}
+
+.dark .challenge-content .filter-btn.active {
+  color: #ffffff;
+}
